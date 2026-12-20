@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Trần Hoàng Gia Bảo | Digital Marketing Executive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0d0f12;
+      --ink-soft: #1e232b;
+      --body: #323842;
+      --muted: #646c78;
+      --flame: #ff3b1d;
+      --flame-deep: #d9280d;
+      --flame-tint: #fff1ee;
+      --paper: #ffffff;
+      --panel: #f6f4f0;
+      --border: #e4e0d8;
+      --font-sans: "Be Vietnam Pro", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html, body {
+      background: #e9e6e0;
+      font-family: var(--font-sans);
+      color: var(--body);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* A4 Canvas */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 16px auto;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(13, 15, 18, 0.16);
+    }
+
+    /* Top Signal Bar */
+    .top-bar {
+      height: 7px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--flame) 0%, #ff6b35 65%, var(--ink) 65%, var(--ink) 100%);
+      flex-shrink: 0;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 26px 32px 24px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: end;
+      flex-shrink: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 59, 29, 0.22) 0%, rgba(255, 59, 29, 0) 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--flame);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--flame);
+      display: inline-block;
+      border-radius: 1px;
+    }
+
+    .name {
+      font-size: 31px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3.5px solid var(--flame);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f4f4f6;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #e4e7ec;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 11px;
+      border-radius: 4px;
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .contact-icon {
+      color: var(--flame);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 10px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Proof / KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--panel);
+      border-bottom: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .kpi-cell {
+      padding: 13px 16px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-cell.accent {
+      background: var(--flame);
+      color: #ffffff;
+      border-right: none;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .kpi-cell.accent .kpi-value {
+      color: #ffffff;
+    }
+
+    .kpi-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .kpi-cell.accent .kpi-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Main Asymmetric Content Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.48fr 0.92fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col-left {
+      padding: 24px 26px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .col-right {
+      padding: 22px 28px 20px 22px;
+      background: #faf9f6;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--flame);
+      letter-spacing: 0.06em;
+    }
+
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    /* Profile Statement */
+    .manifesto {
+      font-size: 11.2px;
+      line-height: 1.62;
+      color: var(--body);
+      padding-left: 12px;
+      border-left: 3px solid var(--flame);
+    }
+
+    .manifesto strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Experience Block */
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ink);
+      padding: 14px 16px;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .exp-role {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--flame-deep);
+      margin-top: 2px;
+    }
+
+    .exp-year {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .impact-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .impact-pill {
+      background: var(--flame-tint);
+      border: 1px solid rgba(255, 59, 29, 0.25);
+      padding: 7px 9px;
+      border-radius: 4px;
+    }
+
+    .impact-pill .num {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--flame-deep);
+      line-height: 1.1;
+    }
+
+    .impact-pill .desc {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 10.8px;
+      line-height: 1.55;
+      color: var(--body);
+    }
+
+    .exp-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--flame);
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .exp-list li strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Education Block */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edu-item {
+      padding: 11px 13px;
+      background: var(--panel);
+      border-left: 3px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .edu-item.current {
+      border-left-color: var(--flame);
+    }
+
+    .edu-school {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .edu-major {
+      font-size: 10.6px;
+      font-weight: 600;
+      color: var(--body);
+      margin-top: 3px;
+    }
+
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* Right Sidebar: IELTS Spotlight */
+    .cert-spotlight {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 14px 15px;
+      border-radius: 4px;
+      position: relative;
+      border-left: 4px solid var(--flame);
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .cert-tag {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--flame);
+    }
+
+    .cert-score {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .cert-score span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--flame);
+      margin-left: 3px;
+    }
+
+    .cert-desc {
+      font-size: 10.2px;
+      line-height: 1.48;
+      color: #d0d5dd;
+      margin-top: 4px;
+    }
+
+    /* Skill Groups */
+    .skill-group {
+      margin-bottom: 11px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-cat {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-cat::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--flame);
+      display: inline-block;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #ffffff;
+      border: 1px solid #d7d2c8;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .tag.hot {
+      background: var(--flame-tint);
+      border-color: rgba(255, 59, 29, 0.35);
+      color: var(--flame-deep);
+    }
+
+    /* Competitive Edge Cards */
+    .edge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edge-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 4px;
+    }
+
+    .edge-title {
+      font-size: 10.6px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .edge-desc {
+      font-size: 9.8px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--ink);
+      color: #98a2b3;
+      padding: 9px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 8.8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .footer strong {
+      color: #ffffff;
+    }
+
+    .footer-accent {
+      color: var(--flame);
+      font-weight: 800;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top-bar"></div>
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>DIGITAL MARKETING PORTFOLIO &amp; CV</span>
+        </div>
+        <h1 class="name">Trần Hoàng<br />Gia Bảo</h1>
+        <div class="role-badge">
+          Marketing Executive &bull; Paid Ads &amp; AI Creative
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="contact-item">
+          <span class="contact-icon">TEL</span>
+          <span>+84 934 898 745</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">MAIL</span>
+          <span>hnggiabaotrn@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">EDU</span>
+          <span>Đại học Ngoại thương (FTU) — Marketing số</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- IMPACT PROOF STRIP -->
+    <section class="kpi-strip" aria-label="Thành tích nổi bật">
+      <div class="kpi-cell accent">
+        <div class="kpi-value">50.000+</div>
+        <div class="kpi-label">Lượt xem (Views) / 1 tháng</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-value">14.000+</div>
+        <div class="kpi-label">Lượt tiếp cận / 1 tháng</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-value">8.0</div>
+        <div class="kpi-label">IELTS Quốc tế</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-value">FTU</div>
+        <div class="kpi-label">Marketing Số (2025–2029)</div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN BODY -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN: PITCH, EXPERIENCE, EDUCATION -->
+      <div class="col-left">
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">01 //</span>
+            <h2 class="sec-title">Định vị &amp; Tuyên ngôn năng lực</h2>
+          </div>
+          <p class="manifesto">
+            Sinh viên chuyên ngành <strong>Marketing số tại Đại học Ngoại thương (FTU)</strong> với tư duy thực chiến sớm trong mảng <strong>Paid Ads, Content Strategy và ứng dụng AI vào thiết kế</strong>. Đã trực tiếp cầm trịch chiến dịch quảng cáo thực tế cho Hóa chất An Cư, tạo ra <strong>14.000+ Reach và 50.000+ Views chỉ trong 1 tháng</strong>. Sở hữu nền tảng tiếng Anh sắc bén (<strong>IELTS 8.0</strong>) cùng tốc độ thực thi cao, sẵn sàng tạo đột phá ngay từ ngày đầu tiên.
+          </p>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">02 //</span>
+            <h2 class="sec-title">Kinh nghiệm thực chiến</h2>
+          </div>
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Marketing Executive</div>
+                <div class="exp-company">Hóa chất An Cư</div>
+              </div>
+              <div class="exp-year">2026</div>
+            </div>
+
+            <div class="impact-row">
+              <div class="impact-pill">
+                <div class="num">14.000+</div>
+                <div class="desc">Lượt tiếp cận (Reach)</div>
+              </div>
+              <div class="impact-pill">
+                <div class="num">50.000+</div>
+                <div class="desc">Lượt xem (Views)</div>
+              </div>
+              <div class="impact-pill">
+                <div class="num">1 Tháng</div>
+                <div class="desc">Thời gian bứt phá</div>
+              </div>
+            </div>
+
+            <ul class="exp-list">
+              <li>
+                <strong>Quản lý &amp; Tối ưu Paid Ads:</strong> Trực tiếp lên kế hoạch, thiết lập và tối ưu hóa chiến dịch quảng cáo trả phí, mang về mốc <strong>14.000+ lượt tiếp cận</strong> và hơn <strong>50.000 lượt xem</strong> chỉ trong 1 tháng.
+              </li>
+              <li>
+                <strong>Tăng trưởng Nhận diện Thương hiệu (Brand Growth):</strong> Thúc đẩy độ phủ thương hiệu Hóa chất An Cư thông qua phân phối Ads kết hợp triển khai <strong>Seeding</strong> đúng tệp mục tiêu.
+              </li>
+              <li>
+                <strong>Hoạch định Nội dung &amp; AI Creative:</strong> Xây dựng kế hoạch nội dung (Content Plan) và ứng dụng các công cụ AI để thiết kế ấn phẩm truyền thông phục vụ chạy chiến dịch nhanh, đồng bộ.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">03 //</span>
+            <h2 class="sec-title">Học vấn</h2>
+          </div>
+          <div class="edu-list">
+            <div class="edu-item current">
+              <div>
+                <div class="edu-school">Trường Đại học Ngoại thương (FTU)</div>
+                <div class="edu-major">Chuyên ngành: <strong>Marketing số (Digital Marketing)</strong></div>
+              </div>
+              <div class="edu-date">2025 – 2029</div>
+            </div>
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">Trường THPT Chuyên Chu Văn An — Gia Lai</div>
+                <div class="edu-major">Hệ đào tạo: <strong>Lớp Chuyên Anh</strong></div>
+              </div>
+              <div class="edu-date">2022 – 2025</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: IELTS, SKILLS, VALUE PROPOSITION -->
+      <aside class="col-right">
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">04 //</span>
+            <h2 class="sec-title">Chứng chỉ nổi bật</h2>
+          </div>
+          <div class="cert-spotlight">
+            <div class="cert-top">
+              <span class="cert-tag">Chứng chỉ ngoại ngữ quốc tế</span>
+            </div>
+            <div class="cert-score">8.0 <span>IELTS</span></div>
+            <p class="cert-desc">
+              Nền tảng tiếng Anh xuất sắc (xuất thân Lớp Chuyên Anh), sẵn sàng nghiên cứu tài liệu Marketing toàn cầu, viết nội dung và làm việc trong môi trường quốc tế.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">05 //</span>
+            <h2 class="sec-title">Bộ kỹ năng (Stack)</h2>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-cat">Performance &amp; Distribution</div>
+            <div class="tags">
+              <span class="tag hot">Chạy quảng cáo (Paid Ads)</span>
+              <span class="tag">Tối ưu Reach &amp; Views</span>
+              <span class="tag">Seeding</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-cat">Content &amp; AI Creative</div>
+            <div class="tags">
+              <span class="tag hot">Thiết kế bằng công cụ AI</span>
+              <span class="tag">Xây dựng kế hoạch nội dung</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-cat">Language &amp; Foundation</div>
+            <div class="tags">
+              <span class="tag">Tiếng Anh 8.0 IELTS</span>
+              <span class="tag">Tư duy Marketing số</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <span class="sec-num">06 //</span>
+            <h2 class="sec-title">Điểm khác biệt</h2>
+          </div>
+          <div class="edge-list">
+            <div class="edge-item">
+              <div class="edge-title">Thực chiến bằng số liệu thật</div>
+              <div class="edge-desc">Trực tiếp cầm chiến dịch Paid Ads ngay từ năm nhất/năm hai với kết quả đo lường rõ ràng (14K+ Reach, 50K+ Views/tháng).</div>
+            </div>
+            <div class="edge-item">
+              <div class="edge-title">AI-Native Marketer</div>
+              <div class="edge-desc">Làm chủ công cụ AI trong khâu thiết kế creative, rút ngắn thời gian sản xuất và tăng tốc độ thử nghiệm nội dung.</div>
+            </div>
+            <div class="edge-item">
+              <div class="edge-title">Nền tảng Ngoại thương + 8.0 IELTS</div>
+              <div class="edge-desc">Kết hợp tư duy kinh doanh nhạy bén của sinh viên FTU và khả năng ngoại ngữ vượt trội.</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span><strong>TRẦN HOÀNG GIA BẢO</strong> &bull; DIGITAL MARKETING EXECUTIVE</span>
+      <span class="footer-accent">READY TO SCALE &bull; +84 934 898 745</span>
+    </footer>
+  </main>
+</body>
+</html>
